@@ -45,6 +45,8 @@ Check the `.pbix` report to distinguish implemented features from planned requir
 
 **Replace this section with your actual contribution.** For example, describe the parts you personally completed: preparing or validating the CSV tables, creating relationships and measures, building report visuals and slicers, testing the report, or documenting recommendations. Remove any work you did not perform.
 
+**Resume-ready draft (edit to match your actual work):** I developed a Power BI sales dashboard using a star-schema model connecting transaction data with date, product, customer, and salesperson tables. I created KPI and analysis views for sales, cost, profit, margin, discounts, monthly trends, and regional and product performance. I also organized the report, source data, and project documentation in a GitHub repository.
+
 ## Challenges Faced
 
 **Add the challenges you actually encountered and how you addressed them.** Possible areas to consider include validating dimension keys, handling inconsistent data, choosing useful profitability measures, or making the report easy to filter. Do not list these as personal challenges unless they applied to your work.
