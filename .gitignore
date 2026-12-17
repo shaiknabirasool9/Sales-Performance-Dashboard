@@ -1,0 +1,13 @@
+# Local-only Power BI link and credentials
+local-private/
+
+# Ignore the original root-level PBIX while it is open in Power BI Desktop.
+# The repository copy is in report/.
+/*.pbix
+
+# Temporary and operating-system files
+~$*
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

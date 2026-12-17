@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title description">
+  <title id="title">Sales Performance Dashboard data architecture</title>
+  <desc id="description">Four CSV dimension tables relate one-to-many to the sales fact table, which feeds the Power BI dashboard.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52708f"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b4d; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #52657a; }
+      .card { fill: #ffffff; stroke: #c9d6e4; stroke-width: 2; }
+      .dimHead { fill: #eaf3ff; }
+      .factHead { fill: #e7f7f1; }
+      .reportHead { fill: #f1ecff; }
+      .tableName { font-size: 19px; font-weight: 700; }
+      .fileName { font-size: 13px; fill: #52657a; }
+      .field { font-size: 14px; }
+      .key { font-weight: 700; fill: #175cd3; }
+      .connector { fill: none; stroke: #52708f; stroke-width: 2.5; marker-end: url(#arrow); }
+      .relation { font-size: 12px; font-weight: 600; fill: #52657a; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="760" rx="18" fill="#f6f8fb"/>
+  <text x="500" y="52" text-anchor="middle" class="title">Sales Performance Dashboard</text>
+  <text x="500" y="80" text-anchor="middle" class="subtitle">CSV sources → Power BI star schema → interactive report</text>
+
+  <path class="connector" d="M320 233 L427 306"/>
+  <path class="connector" d="M680 233 L573 306"/>
+  <path class="connector" d="M320 489 L427 416"/>
+  <path class="connector" d="M680 489 L573 416"/>
+  <path class="connector" d="M500 500 L500 590"/>
+  <text x="334" y="263" class="relation">1 → *</text>
+  <text x="640" y="263" class="relation">1 → *</text>
+  <text x="334" y="468" class="relation">1 → *</text>
+  <text x="640" y="468" class="relation">1 → *</text>
+
+  <g>
+    <rect x="70" y="115" width="250" height="190" rx="12" class="card"/>
+    <path d="M82 115 H308 Q320 115 320 127 V157 H70 V127 Q70 115 82 115" class="dimHead"/>
+    <text x="90" y="142" class="tableName">Date_Dim</text>
+    <text x="90" y="177" class="fileName">data/Date_Dim.csv</text>
+    <text x="90" y="210" class="field key">Date_ID (PK)</text>
+    <text x="90" y="236" class="field">Full_Date, Day, Month</text>
+    <text x="90" y="262" class="field">Month_Number, Quarter, Year</text>
+  </g>
+
+  <g>
+    <rect x="680" y="115" width="250" height="190" rx="12" class="card"/>
+    <path d="M692 115 H918 Q930 115 930 127 V157 H680 V127 Q680 115 692 115" class="dimHead"/>
+    <text x="700" y="142" class="tableName">Product_Dim</text>
+    <text x="700" y="177" class="fileName">data/Product_Dim.csv</text>
+    <text x="700" y="210" class="field key">Product_ID (PK)</text>
+    <text x="700" y="236" class="field">Product_Name</text>
+    <text x="700" y="262" class="field">Product_Category, Brand</text>
+    <text x="700" y="288" class="field">Launch_Year</text>
+  </g>
+
+  <g>
+    <rect x="70" y="435" width="250" height="190" rx="12" class="card"/>
+    <path d="M82 435 H308 Q320 435 320 447 V477 H70 V447 Q70 435 82 435" class="dimHead"/>
+    <text x="90" y="462" class="tableName">Customer_Dim</text>
+    <text x="90" y="497" class="fileName">data/Customer_Dim.csv</text>
+    <text x="90" y="530" class="field key">Customer_ID (PK)</text>
+    <text x="90" y="556" class="field">Customer_Name</text>
+    <text x="90" y="582" class="field">Customer_Type, Region, City</text>
+  </g>
+
+  <g>
+    <rect x="680" y="435" width="250" height="190" rx="12" class="card"/>
+    <path d="M692 435 H918 Q930 435 930 447 V477 H680 V447 Q680 435 692 435" class="dimHead"/>
+    <text x="700" y="462" class="tableName">Salesperson_Dim</text>
+    <text x="700" y="497" class="fileName">data/Salesperson_Dim.csv</text>
+    <text x="700" y="530" class="field key">Salesperson_ID (PK)</text>
+    <text x="700" y="556" class="field">Salesperson_Name</text>
+    <text x="700" y="582" class="field">Manager_Name, Region</text>
+    <text x="700" y="608" class="field">Joining_Date</text>
+  </g>
+
+  <g>
+    <rect x="390" y="280" width="220" height="220" rx="12" class="card"/>
+    <path d="M402 280 H598 Q610 280 610 292 V322 H390 V292 Q390 280 402 280" class="factHead"/>
+    <text x="410" y="307" class="tableName">Sales_Fact</text>
+    <text x="410" y="342" class="fileName">data/Sales_Fact.csv</text>
+    <text x="410" y="375" class="field key">Date_ID (FK)</text>
+    <text x="410" y="399" class="field key">Product_ID (FK)</text>
+    <text x="410" y="423" class="field key">Customer_ID (FK)</text>
+    <text x="410" y="447" class="field key">Salesperson_ID (FK)</text>
+    <text x="410" y="470" class="field">Units_Sold, Selling_Price</text>
+    <text x="410" y="490" class="field">Cost_Price, Discount_%</text>
+  </g>
+
+  <g>
+    <rect x="350" y="590" width="300" height="100" rx="12" class="card"/>
+    <path d="M362 590 H638 Q650 590 650 602 V632 H350 V602 Q350 590 362 590" class="reportHead"/>
+    <text x="375" y="619" class="tableName">Power BI report</text>
+    <text x="375" y="657" class="field">report/Sales-Performance-Dashboard.pbix</text>
+  </g>
+
+  <text x="500" y="728" text-anchor="middle" class="subtitle">Primary keys in dimensions connect to foreign keys in the sales fact table.</text>
+</svg>
