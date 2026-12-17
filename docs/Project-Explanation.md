@@ -19,6 +19,13 @@ Globex Consumer Solutions wants to better understand sales performance and profi
 
 > Confirm which Power BI features and DAX measures are implemented in the final report before presenting them as completed work.
 
+## Skill Stack
+
+- **Business intelligence:** Power BI Desktop, dashboard design, KPI reporting, sales and profitability analysis.
+- **Data modeling:** Star-schema modeling, fact and dimension tables, key relationships.
+- **Data and calculations:** CSV data preparation; Power Pivot and DAX measures specified in the project brief.
+- **Version control:** Git and GitHub.
+
 ## Architecture / Workflow
 
 The project is designed as a star schema. `Sales_Fact` contains transaction measures and foreign keys that connect to the four dimension tables using matching IDs. The model supports analysis over time and by product, customer, salesperson, and region. The Power BI report uses the model to present the requested KPIs, trends, comparisons, and scenario analysis.
